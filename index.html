@@ -155,13 +155,13 @@ abbr.gl{text-decoration:underline dotted;text-underline-offset:3px;text-decorati
 .gl-table{width:100%;font-size:14px}.gl-table td,.gl-table th{padding:6px 8px;vertical-align:top}
 .mi{--ink2:var(--ink,#1f2937);--mut2:var(--muted,#6b7280);--sur2:var(--surface,#fff);--line2:var(--line,#e5e7eb)}
 .mi-top{position:relative;color:#fff;border-radius:18px;padding:16px 18px;margin:6px 0 14px;background:linear-gradient(135deg,hsl(200 65% 40%),hsl(280 50% 45%) 55%,hsl(350 60% 48%));display:flex;flex-direction:column;gap:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.mi-top b{font-size:18px}.mi-top>span{font-size:13px;opacity:.92}
+.mi-top b{font-size:19px;font-weight:800}.mi-top>span{font-size:13px;opacity:.92}
 .mi-spark{position:absolute;right:14px;top:10px;opacity:.85}
 .mi-prog{font-size:13px;margin-top:6px}.mi-prog .mm-bar{background:rgb(255 255 255/.3)}.mi-prog .mm-bar i{background:#fff}
 .mi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .mi-c{--c:hsl(var(--h) 65% var(--mm-l1,36%));--cs:hsl(var(--h) var(--mm-s2,80%) var(--mm-l2,96%));--cb:hsl(var(--h) 68% var(--mm-l3,48%));position:relative;background:var(--cs);border:1px solid color-mix(in srgb,var(--cb) 30%,transparent);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;animation:miIn .45s ease both;animation-delay:var(--d,0ms);-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
 .mi-c header{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;background:var(--cb);color:#fff}
-.mi-c h3{margin:0;font-size:15.5px;line-height:1.3;flex:1;min-width:0;color:#fff}
+.mi-c h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:.01em;line-height:1.3;flex:1;min-width:0;color:#fff}
 .mi-c header small{font-weight:600;opacity:.9}
 .mi-ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sur2);display:grid;place-items:center;font-size:18px}
 .mi-n{flex:none;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:11px;background:rgb(255 255 255/.25);display:grid;place-items:center}
@@ -205,9 +205,9 @@ abbr.gl{text-decoration:underline dotted;text-underline-offset:3px;text-decorati
 @media (prefers-reduced-motion:reduce){.mi-c{animation:none}}
 /* bản in A4 */
 .mi-print{width:172mm;font-size:8.6pt}
-.mi-print .mi-top{border-radius:4mm;padding:3mm 4mm;margin:0 0 3mm}.mi-print .mi-top b{font-size:12pt}.mi-print .mi-top>span{font-size:8.5pt}
+.mi-print .mi-top{border-radius:4mm;padding:3mm 4mm;margin:0 0 3mm}.mi-print .mi-top b{font-size:13pt;font-weight:bold}.mi-print .mi-top>span{font-size:8.5pt}
 .mi-print .mi-grid{grid-template-columns:repeat(3,1fr);gap:3mm}
-.mi-print .mi-c{border-radius:3.5mm;animation:none}.mi-print .mi-c header{padding:2mm 2.6mm}.mi-print .mi-c h3{font-size:9.6pt}
+.mi-print .mi-c{border-radius:3.5mm;animation:none}.mi-print .mi-c header{padding:2mm 2.6mm}.mi-print .mi-c h3{font-size:10.2pt;font-weight:bold}
 .mi-print .mi-ic{width:7mm;height:7mm;font-size:10pt}.mi-print .mi-body{padding:2.4mm 2.6mm 2.8mm;gap:2mm}
 .mi-print .mi-pts,.mi-print .mi-list div,.mi-print .mi-layers div{font-size:8.4pt}.mi-print .mi-f{font-size:8.6pt;padding:1.4mm 2mm}
 .mi-print .mi-step,.mi-print .mi-chips span{font-size:8pt}.mi-print .mi-big b{font-size:30pt}.mi-print .mi-ladder{height:20mm}.mi-print .mi-ladder span{font-size:7.6pt}
