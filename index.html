@@ -153,43 +153,65 @@ abbr.gl{text-decoration:underline dotted;text-underline-offset:3px;text-decorati
 #glPop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(460px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-left:5px solid var(--accent);border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18);z-index:50;font-size:14px;line-height:1.45}
 #glPop b{color:var(--accent)}
 .gl-table{width:100%;font-size:14px}.gl-table td,.gl-table th{padding:6px 8px;vertical-align:top}
-.mmx{--mmx-wide:0;position:relative;display:grid;grid-template-columns:1fr;gap:12px;padding:0 0 8px 34px;margin-top:8px}
-.mmx-links{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:0}
-.mmx-c{order:-1;margin-left:-34px;position:relative;z-index:1;margin-bottom:22px}
-.mmx-col{display:grid;gap:12px;align-content:start;position:relative;z-index:1}
-.mmx-root{position:relative;display:flex;flex-direction:column;gap:4px;text-align:center;color:#fff;border-radius:22px;padding:16px 18px;background:linear-gradient(135deg,hsl(200 65% 40%),hsl(280 50% 45%) 55%,hsl(350 60% 48%));box-shadow:0 6px 22px -8px hsl(280 50% 30% / .6);animation:mmxPop .5s ease both}
-.mmx-root b{font-size:17px;line-height:1.3}.mmx-root span{font-size:13px;opacity:.92;line-height:1.4}
-.mmx-spark{position:absolute;top:8px;right:12px;font-size:14px;opacity:.85;animation:mmxSpin 6s linear infinite}
-.mmx-b{--c:hsl(var(--h) 65% var(--mm-l1));--cs:hsl(var(--h) var(--mm-s2) var(--mm-l2));--cb:hsl(var(--h) 70% var(--mm-l3));background:var(--cs);border:1px solid color-mix(in srgb,var(--cb) 35%,transparent);border-radius:16px;padding:0 14px 2px;animation:mmxIn .45s ease both;animation-delay:var(--d,0ms);transition:transform .15s ease,box-shadow .15s ease}
-.mmx-b:hover{transform:translateY(-2px);box-shadow:0 8px 20px -12px var(--cb)}
-.mmx-h{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:11px 0;font-weight:650;color:var(--c)}
-.mmx-h::-webkit-details-marker{display:none}
-.mmx-h::after{content:"";margin-left:4px;flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
-details.mmx-b:not([open]) .mmx-h::after{transform:rotate(-45deg)}
-.mmx-sub{font-size:12px;font-weight:600;color:var(--c);opacity:.8}
-.mmx-ic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:var(--surface);box-shadow:0 0 0 2px var(--cb)}
-.mmx-n{flex:none;font-size:12px;font-weight:700;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--cb);color:#fff;display:grid;place-items:center}
-.mmx-t{line-height:1.35;flex:1;min-width:0}
-.mmx-b ul{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
-.mmx-b li{position:relative;background:var(--surface);border-radius:10px;padding:7px 10px 7px 24px;font-size:14px;line-height:1.45;border:1px solid color-mix(in srgb,var(--cb) 22%,transparent)}
-.mmx-b li::before{content:"";position:absolute;left:10px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--cb)}
-.mmx-b li.lk{color:var(--muted);background:transparent}.mmx-b li.lk::before{background:var(--line)}
-.mmx-bar{margin:-4px 0 10px}.mmx-bar i{background:var(--cb)}
-.mmx-b.locked{background:var(--bg);border:1.5px dashed var(--line);color:var(--muted)}
-.mmx-b.locked .mmx-h{color:var(--muted);cursor:default}.mmx-b.locked .mmx-h::after{display:none}
-.mmx-b.locked .mmx-ic{box-shadow:0 0 0 2px var(--line)}.mmx-b.locked .mmx-n{background:var(--line);color:var(--muted)}
-.mmx-lock{margin:0 0 12px;font-size:13px}
-.mmx-draw{animation:mmxDraw .9s ease forwards;animation-delay:var(--d,0ms)}
-@media (min-width:760px){
- .mmx{--mmx-wide:1;grid-template-columns:minmax(0,1fr) minmax(180px,230px) minmax(0,1fr);gap:0 56px;padding:0}
- .mmx-c{order:0;margin:0;align-self:center}
- .mmx-root{border-radius:50%/42%;aspect-ratio:1/1;justify-content:center;padding:18px}
-}
-@keyframes mmxIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes mmxPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-@keyframes mmxDraw{to{stroke-dashoffset:0}}
-@keyframes mmxSpin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.mmx-b,.mmx-root,.mmx-spark{animation:none}}
+.mi{--ink2:var(--ink,#1f2937);--mut2:var(--muted,#6b7280);--sur2:var(--surface,#fff);--line2:var(--line,#e5e7eb)}
+.mi-top{position:relative;color:#fff;border-radius:18px;padding:16px 18px;margin:6px 0 14px;background:linear-gradient(135deg,hsl(200 65% 40%),hsl(280 50% 45%) 55%,hsl(350 60% 48%));display:flex;flex-direction:column;gap:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mi-top b{font-size:18px}.mi-top>span{font-size:13px;opacity:.92}
+.mi-spark{position:absolute;right:14px;top:10px;opacity:.85}
+.mi-prog{font-size:13px;margin-top:6px}.mi-prog .mm-bar{background:rgb(255 255 255/.3)}.mi-prog .mm-bar i{background:#fff}
+.mi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mi-c{--c:hsl(var(--h) 65% var(--mm-l1,36%));--cs:hsl(var(--h) var(--mm-s2,80%) var(--mm-l2,96%));--cb:hsl(var(--h) 68% var(--mm-l3,48%));position:relative;background:var(--cs);border:1px solid color-mix(in srgb,var(--cb) 30%,transparent);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;animation:miIn .45s ease both;animation-delay:var(--d,0ms);-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+.mi-c header{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;background:var(--cb);color:#fff}
+.mi-c h3{margin:0;font-size:15.5px;line-height:1.3;flex:1;min-width:0;color:#fff}
+.mi-c header small{font-weight:600;opacity:.9}
+.mi-ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sur2);display:grid;place-items:center;font-size:18px}
+.mi-n{flex:none;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:11px;background:rgb(255 255 255/.25);display:grid;place-items:center}
+.mi-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mi-f{font-weight:700;color:var(--c);background:var(--sur2);border:1.5px dashed var(--cb);border-radius:10px;padding:7px 10px;text-align:center;font-size:14px}
+.mi-pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.mi-pts li{position:relative;padding-left:16px}.mi-pts li::before{content:"";position:absolute;left:2px;top:7px;width:7px;height:7px;border-radius:2px;background:var(--cb);transform:rotate(45deg)}
+.mi-big{display:flex;align-items:center;gap:12px}.mi-big b{font-size:52px;line-height:1;color:var(--cb);font-weight:800}.mi-big span{font-weight:600;color:var(--c);line-height:1.3}
+.mi-flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.mi-step{display:flex;align-items:center;gap:5px;background:var(--sur2);border:1.5px solid var(--cb);border-radius:999px;padding:4px 9px 4px 4px;font-weight:600;font-size:13px;color:var(--c)}
+.mi-step i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--cb);color:#fff;display:grid;place-items:center;font-size:11px}
+.mi-arr{color:var(--cb);font-weight:800;font-size:18px}
+.mi-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:6px}
+.mi-vs div{background:var(--sur2);border-radius:12px;padding:8px;text-align:center;border:1.5px solid var(--cb);display:flex;flex-direction:column;gap:2px}
+.mi-vs div:last-child{border-style:dashed}
+.mi-vs b{color:var(--c)}.mi-vs span{font-size:12px;color:var(--mut2);line-height:1.3}
+.mi-vs em{align-self:center;font-style:normal;font-weight:800;color:#fff;background:var(--cb);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:12px}
+.mi-chips{display:flex;flex-wrap:wrap;gap:6px}.mi-chips span{border:1.5px solid var(--cb);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--c);background:var(--sur2);font-weight:600}
+.mi-chips span.on{background:var(--cb);color:#fff}
+.mi-layers{display:flex;flex-direction:column;gap:5px}
+.mi-layers div{display:flex;align-items:center;gap:8px;margin-left:calc(var(--k)*14px);background:var(--sur2);border-left:5px solid var(--cb);border-radius:8px;padding:5px 9px;font-weight:600;font-size:13.5px;color:var(--c)}
+.mi-layers i{font-style:normal;font-size:11px;font-weight:800;background:var(--cb);color:#fff;border-radius:6px;padding:1px 6px}
+.mi-ladder{display:flex;align-items:flex-end;gap:6px;height:84px}
+.mi-ladder div{flex:1;height:calc(38% + var(--k)*31%);background:linear-gradient(to top,var(--cb),color-mix(in srgb,var(--cb) 55%,var(--sur2)));border-radius:9px 9px 4px 4px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px}
+.mi-ladder span{color:#fff;font-weight:700;font-size:12.5px}
+.mi-ladder em{font-style:normal;font-weight:800;color:var(--c);align-self:center}
+.mi-list{display:flex;flex-direction:column;gap:6px}.mi-list div{display:flex;gap:9px;align-items:center;background:var(--sur2);border-radius:10px;padding:6px 9px;font-size:13.5px;color:var(--ink2);line-height:1.35}
+.mi-list span{font-size:18px;flex:none}
+.mi-dist{width:100%;height:auto;display:block;background:var(--sur2);border-radius:12px}
+.mi-dist .area{fill:color-mix(in srgb,var(--cb) 25%,transparent);stroke:var(--cb);stroke-width:2}
+.mi-dist .tail{fill:var(--cb);opacity:.75}.mi-dist .ax{stroke:var(--mut2);stroke-width:1}
+.mi-dist .m{stroke:var(--c);stroke-width:1.6;stroke-dasharray:3 3}.mi-dist text{fill:var(--c);font-size:11px;font-weight:700}.mi-dist .sm{fill:var(--mut2);font-weight:500;font-size:9.5px}
+.mi-ring{display:flex;align-items:center;gap:12px}.mi-ring .bg{fill:none;stroke:var(--sur2);stroke-width:9}.mi-ring .fg{fill:none;stroke:var(--cb);stroke-width:9;stroke-linecap:round}
+.mi-ring text{fill:var(--c);font-weight:800;font-size:15px}.mi-ring b{display:block;font-size:20px;color:var(--c)}.mi-ring span{font-size:13px;color:var(--mut2)}
+.mi-c.locked{--cb:var(--line2);--c:var(--mut2);--cs:var(--bg,#f6f7f9);border-style:dashed}
+.mi-c.locked header{background:var(--line2);color:var(--mut2)}.mi-c.locked h3{color:var(--mut2)}
+.mi-c.locked .mi-body{filter:blur(3.5px) grayscale(1);opacity:.45;pointer-events:none;user-select:none}
+.mi-lock{position:absolute;left:12px;right:12px;top:55%;transform:translateY(-50%);background:var(--sur2);border:1px solid var(--line2);border-radius:12px;padding:9px 12px;font-size:13px;color:var(--ink2);display:flex;gap:8px;align-items:center;box-shadow:0 6px 18px -10px rgb(0 0 0/.35)}
+.mi-sm{font-size:12.5px}.mi-done{color:var(--cb);font-weight:700}.mi-todo{color:var(--mut2)}
+@keyframes miIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mi-c{animation:none}}
+/* bản in A4 */
+.mi-print{width:172mm;font-size:8.6pt}
+.mi-print .mi-top{border-radius:4mm;padding:3mm 4mm;margin:0 0 3mm}.mi-print .mi-top b{font-size:12pt}.mi-print .mi-top>span{font-size:8.5pt}
+.mi-print .mi-grid{grid-template-columns:repeat(3,1fr);gap:3mm}
+.mi-print .mi-c{border-radius:3.5mm;animation:none}.mi-print .mi-c header{padding:2mm 2.6mm}.mi-print .mi-c h3{font-size:9.6pt}
+.mi-print .mi-ic{width:7mm;height:7mm;font-size:10pt}.mi-print .mi-body{padding:2.4mm 2.6mm 2.8mm;gap:2mm}
+.mi-print .mi-pts,.mi-print .mi-list div,.mi-print .mi-layers div{font-size:8.4pt}.mi-print .mi-f{font-size:8.6pt;padding:1.4mm 2mm}
+.mi-print .mi-step,.mi-print .mi-chips span{font-size:8pt}.mi-print .mi-big b{font-size:30pt}.mi-print .mi-ladder{height:20mm}.mi-print .mi-ladder span{font-size:7.6pt}
+.mi-print .mi-vs span{font-size:7.6pt}
 </style>
 
 <header class="top"><div class="wrap">
@@ -696,7 +718,7 @@ Có thể giảm thuế nhờ làm mượt thu nhập.</td></tr>
 </section>
 <section id="v-mind-map" hidden>
   <h2>Mind map</h2>
-  <p class="muted">Nhánh kiến thức chỉ mở khi bạn đánh dấu <b>Xong</b> buổi học tương ứng (ở tab Hôm nay hoặc Lịch học). Bản in PDF luôn có đủ sơ đồ của tuần để ôn.</p>
+  <p class="muted">Thẻ kiến thức chỉ mở khi bạn đánh dấu <b>Xong</b> buổi học tương ứng (ở tab Hôm nay hoặc Lịch học). Bản in PDF luôn có đủ sơ đồ của tuần để ôn.</p>
   <div class="mm-switch" role="tablist"><button type="button" data-mm="mmWeek" aria-pressed="true" id="mmWeekBtn">Tuần 1</button><button type="button" data-mm="mmPart" aria-pressed="false">Toàn cảnh Part I</button></div>
   <p class="mm-prog" id="mmProg"></p>
   <div class="mm" id="mmWeek"></div>
@@ -809,62 +831,65 @@ document.getElementById("saveEssay").addEventListener("click",()=>{state.essay=d
 ["fMonth","fPhase","fHideRest"].forEach(id=>document.getElementById(id).addEventListener("change",renderSched));
 window.addEventListener("hashchange",route);
 
-const MM_WEEK={"label": "Tuần 1", "root": "Tuần 1 · Nền tảng quản trị rủi ro", "sub": "Book 1 · Chương 1 Building Blocks + Chương 2 How Firms Manage Financial Risk", "branches": [{"t": "1. Rủi ro và risk taking", "ic": "🎯", "items": ["10 building block, không theo thứ tự quan trọng", "Quản trị tốt → dám nhận thêm rủi ro tạo giá trị", "Rủi ro “tự nhiên” vs “lạ” với từng ngành"], "unlock": ["2026-11-30"]}, {"t": "2. Quy trình, 4 cách xử lý", "ic": "🔄", "items": ["Identify → measure → assess → manage", "Avoid · retain · mitigate · transfer", "Collateral = mitigate; captive = retain"], "unlock": ["2026-11-30"]}, {"t": "3. Knowns và unknowns", "ic": "❓", "items": ["Knight: risk đo được, uncertainty thì không", "Known/unknown unknowns", "KRI là proxy, không phải rủi ro"], "unlock": ["2026-11-30"]}, {"t": "4. Phân loại rủi ro", "ic": "🗂️", "items": ["Market (basis risk), credit (Herstatt)", "Funding vs market liquidity", "Op risk gồm legal, không gồm reputation/strategic/business"], "unlock": ["2026-11-30"]}, {"t": "5. EL, UL, VaR, ES", "ic": "📉", "items": ["EL = PD × EAD × LGD → giá, dự phòng", "Economic capital hấp thụ UL", "ES = trung bình đuôi ≥ VaR", "Reverse stress test đi ngược"], "unlock": ["2026-12-01"]}, {"t": "6. Con người và RAROC", "ic": "👥", "items": ["3 tuyến: kinh doanh · rủi ro · kiểm toán", "RAROC = (doanh thu − chi phí − EL)(1 − thuế)/EC > hurdle", "Greeks không cộng được qua thị trường"], "unlock": ["2026-12-01"]}, {"t": "7. Appetite và hedge", "ic": "⚖️", "items": ["Profile ≤ appetite ≤ capacity", "RAS do HĐQT duyệt", "M&M, CAPM: hedge không tạo giá trị khi thị trường hoàn hảo", "Lý do hedge: chi phí kiệt quệ, lập kế hoạch"], "unlock": ["2026-12-02"]}, {"t": "8. Hạn mức và công cụ", "ic": "🚧", "items": ["Stop loss, notional, VaR, Greek, stress: biết điểm yếu", "Sàn: ít counterparty risk, có basis risk", "Forward khóa giá; option giữ upside"], "unlock": ["2026-12-03"]}, {"t": "9. Case thực tế", "ic": "✈️", "items": ["Hàng không: nhiên liệu 15–20% chi phí", "Swap nhôm của hãng bia", "Natural hedge bằng nợ cùng đồng tiền", "MGRM: contango, margin call, lỗ hai lần"], "unlock": ["2026-12-03"]}]};
+const MM_WEEK={"label": "Tuần 1", "root": "Tuần 1 · Nền tảng quản trị rủi ro", "sub": "Book 1 · Chương 1 Building Blocks + Chương 2 How Firms Manage Financial Risk", "cards": [{"t": "Rủi ro & risk taking", "ic": "🎯", "hero": {"type": "big", "n": "10", "label": "building blocks của quản trị rủi ro"}, "pts": ["Quản trị tốt → dám nhận thêm rủi ro tạo giá trị", "Rủi ro “tự nhiên” vs “lạ” tùy ngành"], "unlock": ["2026-11-30"]}, {"t": "Quy trình & 4 cách xử lý", "ic": "🔄", "hero": {"type": "flow", "steps": ["Identify", "Measure", "Assess", "Manage"]}, "f": "Avoid · Retain · Mitigate · Transfer", "pts": ["Collateral = mitigate", "Captive insurer = retain"], "unlock": ["2026-11-30"]}, {"t": "Knowns & unknowns", "ic": "❓", "hero": {"type": "vs", "a": ["Risk", "đo được xác suất"], "b": ["Uncertainty", "không đo được (Knight)"]}, "pts": ["Known unknowns vs unknown unknowns", "KRI chỉ là proxy, không phải rủi ro"], "unlock": ["2026-11-30"]}, {"t": "Phân loại rủi ro", "ic": "🗂️", "hero": {"type": "chips", "items": ["Market", "Credit", "Liquidity", "Operational", "Business", "Strategic", "Reputation"], "hi": [0, 1, 2, 3]}, "pts": ["Funding vs market liquidity", "Op risk có legal, không có reputation/strategic"], "unlock": ["2026-11-30"]}, {"t": "EL · UL · VaR · ES", "ic": "📉", "hero": {"type": "dist"}, "f": "EL = PD × EAD × LGD", "pts": ["Economic capital hấp thụ UL", "ES ≥ VaR (trung bình phần đuôi)"], "unlock": ["2026-12-01"]}, {"t": "Con người & RAROC", "ic": "👥", "hero": {"type": "layers", "items": ["Kinh doanh", "Rủi ro & tuân thủ", "Kiểm toán nội bộ"]}, "f": "RAROC = (Rev − Cost − EL)(1 − t) / EC > hurdle", "pts": ["Greeks không cộng được qua thị trường"], "unlock": ["2026-12-01"]}, {"t": "Appetite & hedge", "ic": "⚖️", "hero": {"type": "ladder", "items": ["Profile", "Appetite", "Capacity"]}, "pts": ["RAS do HĐQT duyệt", "M&M: hedge không tạo giá trị khi thị trường hoàn hảo", "Lý do hedge: giảm chi phí kiệt quệ"], "unlock": ["2026-12-02"]}, {"t": "Hạn mức & công cụ", "ic": "🚧", "hero": {"type": "chips", "items": ["Stop loss", "Notional", "VaR", "Greek", "Stress"], "hi": []}, "f": "Forward khóa giá · Option giữ upside", "pts": ["Sàn: ít counterparty risk, còn basis risk"], "unlock": ["2026-12-03"]}, {"t": "Case thực tế", "ic": "✈️", "hero": {"type": "list", "items": [["✈️", "Hàng không: nhiên liệu 15–20% chi phí"], ["🍺", "Hãng bia: swap giá nhôm"], ["🏦", "Natural hedge bằng nợ cùng đồng tiền"], ["🛢️", "MGRM: contango + margin call"]]}, "pts": [], "unlock": ["2026-12-03"]}]};
 function mmKey(x){const e=esc(x);const i=e.indexOf(": ");return i>0&&i<40?`<span class="mm-k">${e.slice(0,i)}</span>${e.slice(i)}`:e;}
-const MM_HUES=[200,160,125,40,20,345,275,230,185,95];const MM_PHUES=[205,150,30,350];
-const MM_PICONS=["🏛️","🧮","💱","📐"];
+/* Mind map kiểu infographic thẻ hình. Dùng chung cho web và PDF. */
+const MI_HUES=[200,160,125,40,20,345,275,230,185,95];
+function miEsc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function miHero(h){
+  if(!h)return "";
+  switch(h.type){
+    case "big":return `<div class="mi-big"><b>${miEsc(h.n)}</b><span>${miEsc(h.label)}</span></div>`;
+    case "flow":return `<div class="mi-flow">${h.steps.map((s,i)=>`<span class="mi-step"><i>${i+1}</i>${miEsc(s)}</span>`).join('<span class="mi-arr" aria-hidden="true">›</span>')}</div>`;
+    case "vs":return `<div class="mi-vs"><div><b>${miEsc(h.a[0])}</b><span>${miEsc(h.a[1])}</span></div><em>vs</em><div><b>${miEsc(h.b[0])}</b><span>${miEsc(h.b[1])}</span></div></div>`;
+    case "chips":return `<div class="mi-chips">${h.items.map((s,i)=>`<span class="${(h.hi||[]).includes(i)?"on":""}">${miEsc(s)}</span>`).join("")}</div>`;
+    case "layers":return `<div class="mi-layers">${h.items.map((s,i)=>`<div style="--k:${i}"><i>${i+1}</i>${miEsc(s)}</div>`).join("")}</div>`;
+    case "ladder":return `<div class="mi-ladder">${h.items.map((s,i)=>`${i?'<em>≤</em>':""}<div style="--k:${i}"><span>${miEsc(s)}</span></div>`).join("")}</div>`;
+    case "list":return `<div class="mi-list">${h.items.map(([ic,s])=>`<div><span aria-hidden="true">${ic}</span>${miEsc(s)}</div>`).join("")}</div>`;
+    case "ring":{const p=h.total?h.done/h.total:0,C=2*Math.PI*30;return `<div class="mi-ring"><svg viewBox="0 0 72 72" width="72" height="72"><circle cx="36" cy="36" r="30" class="bg"/><circle cx="36" cy="36" r="30" class="fg" stroke-dasharray="${(p*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle">${Math.round(p*100)}%</text></svg><div><b>${h.done}/${h.total}</b><span>${miEsc(h.label||"bài đã xong")}</span></div></div>`;}
+    case "dist":return `<svg class="mi-dist" viewBox="0 0 260 96" role="img" aria-label="Phân phối lỗ: EL ở giữa, VaR ở đuôi, ES là trung bình phần đuôi">
+<path class="area" d="M10,84 C40,84 50,18 80,14 C110,10 130,40 160,60 C190,78 220,82 250,83 L250,84 Z"/>
+<path class="tail" d="M180,70.5 C200,78 222,82 250,83 L250,84 L180,84 Z"/>
+<line x1="10" y1="84" x2="252" y2="84" class="ax"/>
+<line x1="92" y1="14" x2="92" y2="84" class="m"/><text x="92" y="10" text-anchor="middle">EL</text>
+<line x1="180" y1="44" x2="180" y2="84" class="m"/><text x="180" y="40" text-anchor="middle">VaR</text>
+<line x1="206" y1="58" x2="206" y2="84" class="m es"/><text x="214" y="54" text-anchor="start">ES</text>
+<text x="136" y="95" text-anchor="middle" class="sm">UL = VaR − EL → vốn kinh tế</text></svg>`;
+    default:return "";
+  }
+}
+function miCard(c,i){
+  const hue=c.h!=null?c.h:MI_HUES[i%MI_HUES.length];
+  return `<article class="mi-c${c.locked?" locked":""}" style="--h:${hue};--d:${i*60}ms">
+<header><span class="mi-ic" aria-hidden="true">${c.ic||"✦"}</span><span class="mi-n">${c.num!=null?c.num:i+1}</span><h3>${miEsc(c.t)}</h3>${c.sub?`<small>${miEsc(c.sub)}</small>`:""}</header>
+<div class="mi-body">${c.heroHTML||miHero(c.hero)}${c.f?`<div class="mi-f">${miEsc(c.f)}</div>`:""}${(c.pts&&c.pts.length)?`<ul class="mi-pts">${c.pts.map(p=>`<li>${typeof p==="string"?miEsc(p):p.html}</li>`).join("")}</ul>`:""}</div>
+${c.locked?`<div class="mi-lock"><span aria-hidden="true">🔒</span>${miEsc(c.lockText||"")}</div>`:""}</article>`;
+}
+function miRender(el,data){
+  el.innerHTML=`<div class="mi${data.print?" mi-print":""}"><div class="mi-top"><span class="mi-spark" aria-hidden="true">✦</span><b>${miEsc(data.root)}</b><span>${miEsc(data.sub)}</span>${data.prog?`<div class="mi-prog">${data.prog}</div>`:""}</div><div class="mi-grid">${data.cards.map(miCard).join("")}</div></div>`;
+}
+const MM_PHUES=[205,150,30,350];const MM_PICONS=["🏛️","🧮","💱","📐"];
 const MM_SKIP=/^(Bộ câu hỏi tuần|Ôn tuần|Mini-test)/;
-function mmKey(x){const e=esc(x);const i=e.indexOf(": ");return i>0&&i<40?`<span class="mm-k">${e.slice(0,i)}</span>${e.slice(i)}`:e;}
 function mmDone(d){const s=state.status[d];return s==="done"||s==="redo";}
 function mmBuoiLabel(d){const r=SCHED.find(x=>x.d===d);return `${dow(d)} ${fmt(d).slice(0,5)}${r&&r.t?" · "+r.t:""}`;}
-function mmCard(o,i){
-  const st=`--h:${o.h};--d:${(i*70)}ms`;
-  if(o.locked)return `<div class="mmx-b locked" data-i="${i}" style="--d:${i*70}ms"><div class="mmx-h"><span class="mmx-ic" aria-hidden="true">🔒</span><span class="mmx-n">${i+1}</span><span class="mmx-t">${esc(o.t)}</span></div><p class="mmx-lock">${esc(o.lock)}</p></div>`;
-  return `<details class="mmx-b" data-i="${i}" style="${st}" ${o.open===false?"":"open"}><summary class="mmx-h"><span class="mmx-ic" aria-hidden="true">${o.ic||"✦"}</span><span class="mmx-n">${i+1}</span><span class="mmx-t">${esc(o.t)}</span>${o.sub?`<span class="mmx-sub">${o.sub}</span>`:""}</summary>${o.bar!=null?`<div class="mm-bar mmx-bar"><i style="width:${o.bar}%"></i></div>`:""}<ul>${o.items.map(x=>`<li class="${x.lock?"lk":""}">${x.html}</li>`).join("")}</ul></details>`;}
-function mmBuild(el,root,sub,cards){
-  const k=Math.ceil(cards.length/2);
-  el.innerHTML=`<div class="mmx"><svg class="mmx-links" aria-hidden="true"></svg><div class="mmx-col mmx-l">${cards.slice(0,k).map((c,i)=>mmCard(c,i)).join("")}</div><div class="mmx-c"><div class="mmx-root"><span class="mmx-spark" aria-hidden="true">✦</span><b>${esc(root)}</b><span>${esc(sub)}</span></div></div><div class="mmx-col mmx-r">${cards.slice(k).map((c,i)=>mmCard(c,i+k)).join("")}</div></div>`;
-  const m=el.querySelector(".mmx");
-  m.querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>mmLinks(m)));
-  if(window.ResizeObserver){new ResizeObserver(()=>mmLinks(m)).observe(m);}else requestAnimationFrame(()=>mmLinks(m));
-}
-function mmLinks(m){
-  const svg=m.querySelector(".mmx-links"),R=m.getBoundingClientRect();if(!R.width)return;
-  svg.setAttribute("viewBox",`0 0 ${R.width} ${R.height}`);svg.setAttribute("width",R.width);svg.setAttribute("height",R.height);
-  const rt=m.querySelector(".mmx-root").getBoundingClientRect();
-  const wide=getComputedStyle(m).getPropertyValue("--mmx-wide").trim()==="1";
-  const x0=rt.left-R.left,x1=rt.right-R.left,y0=rt.top-R.top,y1=rt.bottom-R.top,cy=(y0+y1)/2;
-  let out="",lastY=0;const anim=!m.dataset.drawn&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
-  m.querySelectorAll(".mmx-b").forEach(c=>{
-    const b=c.getBoundingClientRect(),i=+c.dataset.i,ty=b.top-R.top+24,lk=c.classList.contains("locked");
-    const col=lk?"var(--line)":`hsl(${c.style.getPropertyValue("--h")} 70% var(--mm-l3))`;
-    let d;
-    if(wide){const left=c.closest(".mmx-l");const sx=left?x0:x1,ex=left?b.right-R.left:b.left-R.left,mx=(sx+ex)/2;d=`M${sx},${cy} C${mx},${cy} ${mx},${ty} ${ex},${ty}`;}
-    else{const tx=12,ex=b.left-R.left;d=`M${tx},${ty-22} Q${tx},${ty} ${tx+16},${ty} L${ex},${ty}`;lastY=ty;}
-    out+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="${lk?2:3.5}" stroke-linecap="round" ${lk?'stroke-dasharray="5 6"':''} class="${anim&&!lk?"mmx-draw":""}" style="--d:${i*70}ms"/><circle cx="${wide?(c.closest(".mmx-l")?b.right-R.left:b.left-R.left):b.left-R.left}" cy="${ty}" r="4.5" fill="${col}"/>`;
-  });
-  if(!wide&&lastY)out=`<path d="M${x0+28},${y1} C${x0+28},${y1+18} 12,${y1+10} 12,${y1+34} L12,${lastY-20}" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>`+out;
-  svg.innerHTML=out;
-  if(anim){svg.querySelectorAll(".mmx-draw").forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;});m.dataset.drawn="1";}
-}
 function renderMM(){
   const wk=document.getElementById("mmWeek"),pt=document.getElementById("mmPart");if(!wk)return;
-  const B=MM_WEEK.branches;let open=0;
-  const wc=B.map((b,i)=>{const ok=b.unlock.every(mmDone);if(ok)open++;
-    return ok?{t:b.t.replace(/^\d+\.\s*/,""),ic:b.ic,h:MM_HUES[i%MM_HUES.length],items:b.items.map(x=>({html:mmKey(x)}))}
-             :{t:b.t.replace(/^\d+\.\s*/,""),locked:true,lock:"Mở khi xong buổi "+mmBuoiLabel(b.unlock[b.unlock.length-1])};});
-  mmBuild(wk,MM_WEEK.root,MM_WEEK.sub,wc);
+  const B=MM_WEEK.cards;let open=0;
+  const cards=B.map(c=>{const ok=c.unlock.every(mmDone);if(ok)open++;return ok?c:Object.assign({},c,{locked:true,lockText:"Mở khi xong buổi "+mmBuoiLabel(c.unlock[c.unlock.length-1])});});
+  miRender(wk,{root:MM_WEEK.root,sub:MM_WEEK.sub,cards});
   document.getElementById("mmWeekBtn").textContent=MM_WEEK.label;
   const subj=[];const by={};
   SCHED.forEach(r=>{if(!r.p.startsWith("Vòng 1")||!study(r)||!r.m||MM_SKIP.test(r.t))return;if(!by[r.m]){by[r.m]={};subj.push(r.m);}(by[r.m][r.t]=by[r.m][r.t]||[]).push(r.d);});
   let tot=0,got=0;
   const pc=subj.map((m,i)=>{const ts=Object.keys(by[m]);const ok=ts.filter(t=>by[m][t].every(mmDone));tot+=ts.length;got+=ok.length;
-    return {t:m.replace(/^Book \d+ – /,"").replace(/ \((\d+%)\)$/," · $1"),ic:MM_PICONS[i%4],h:MM_PHUES[i%4],sub:`${ok.length}/${ts.length}`,bar:ts.length?Math.round(ok.length/ts.length*100):0,open:matchMedia("(min-width:760px)").matches,
-      items:ts.map(t=>{const u=by[m][t].every(mmDone);return {lock:!u,html:(u?"✓ ":"🔒 ")+esc(t)};})};});
-  mmBuild(pt,"FRM Part I · 100 câu · 4 giờ","Thứ tự học theo sách: Foundations → Quant → Markets → Valuation",pc);
+    const w=(m.match(/\((\d+%)\)/)||[])[1]||"";
+    return {t:m.replace(/^Book \d+ – /,"").replace(/ \(\d+%\)$/,""),num:"B"+(i+1),ic:MM_PICONS[i%4],h:MM_PHUES[i%4],sub:w,
+      heroHTML:miHero({type:"ring",done:ok.length,total:ts.length,label:"chương đã học"}),
+      pts:ts.map(t=>{const u=by[m][t].every(mmDone);return {html:`<span class="mi-sm ${u?"mi-done":"mi-todo"}">${u?"✓":"○"} ${esc(t)}</span>`};})};});
+  miRender(pt,{root:"FRM Part I · 100 câu · 4 giờ",sub:"Thứ tự học theo sách: Foundations → Quant → Markets → Valuation",cards:pc});
   const showPart=!pt.hidden;
   const [a,b]=showPart?[got,tot]:[open,B.length];
-  document.getElementById("mmProg").innerHTML=`Đã mở <b>${a}/${b}</b> ${showPart?"bài của Part I":"nhánh kiến thức tuần này"}<div class="mm-bar"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
+  document.getElementById("mmProg").innerHTML=`Đã mở <b>${a}/${b}</b> ${showPart?"bài của Part I":"thẻ kiến thức tuần này"}<div class="mm-bar"><i style="width:${b?Math.round(a/b*100):0}%"></i></div>`;
 }
 
 const GLOSS={"ABCP": ["Asset-Backed Commercial Paper", "thương phiếu có tài sản bảo đảm"], "ABS": ["Asset-Backed Security", "chứng khoán hóa có tài sản bảo đảm"], "ACF": ["Autocorrelation Function", "hàm tự tương quan"], "ADF": ["Augmented Dickey-Fuller test", "kiểm định nghiệm đơn vị Dickey-Fuller mở rộng"], "AFS": ["Available-for-Sale", "sổ sẵn sàng để bán (đánh giá theo giá trị hợp lý qua vốn)"], "AI": ["Artificial Intelligence", "trí tuệ nhân tạo"], "AIC": ["Akaike Information Criterion", "tiêu chí thông tin Akaike"], "AIG": ["American International Group", "tập đoàn bảo hiểm Mỹ được cứu trợ năm 2008"], "ALCO": ["Asset-Liability Committee", "Ủy ban quản lý tài sản nợ – tài sản có"], "ALM": ["Asset-Liability Management", "quản lý tài sản nợ – tài sản có"], "APT": ["Arbitrage Pricing Theory", "lý thuyết định giá kinh doanh chênh lệch"], "AR": ["Autoregressive model", "mô hình tự hồi quy"], "ARMA": ["Autoregressive Moving Average", "mô hình tự hồi quy trung bình trượt"], "BCBS": ["Basel Committee on Banking Supervision", "Ủy ban Basel về giám sát ngân hàng"], "BCTC": ["Financial statements", "báo cáo tài chính"], "BI": ["Business Indicator", "chỉ số kinh doanh (vốn op risk Basel)"], "BIC": ["Business Indicator Component", "cấu phần chỉ số kinh doanh (vốn rủi ro hoạt động)"], "BLUE": ["Best Linear Unbiased Estimator", "ước lượng tuyến tính không chệch tốt nhất"], "BSM": ["Black-Scholes-Merton", "mô hình định giá option Black-Scholes-Merton"], "CAPM": ["Capital Asset Pricing Model", "mô hình định giá tài sản vốn"], "CAR": ["Capital Adequacy Ratio", "tỷ lệ an toàn vốn"], "CBOT": ["Chicago Board of Trade", "Sở giao dịch hàng hóa Chicago"], "CCP": ["Central Counterparty", "đối tác bù trừ trung tâm"], "CCS": ["Cross-Currency Swap", "hoán đổi tiền tệ chéo"], "CDF": ["Cumulative Distribution Function", "hàm phân phối tích lũy"], "CDO": ["Collateralized Debt Obligation", "nghĩa vụ nợ có tài sản bảo đảm"], "CDS": ["Credit Default Swap", "hợp đồng hoán đổi rủi ro tín dụng"], "CEO": ["Chief Executive Officer", "tổng giám đốc"], "CF": ["Conversion Factor", "hệ số chuyển đổi (hợp đồng tương lai trái phiếu)"], "CIP": ["Covered Interest Parity", "ngang giá lãi suất có phòng ngừa"], "CLO": ["Collateralized Loan Obligation", "nghĩa vụ cho vay có tài sản bảo đảm"], "CLT": ["Central Limit Theorem", "định lý giới hạn trung tâm"], "CML": ["Capital Market Line", "đường thị trường vốn"], "CMO": ["Collateralized Mortgage Obligation", "nghĩa vụ nợ có bảo đảm bằng thế chấp"], "CNY": ["Chinese Yuan Renminbi", "đồng nhân dân tệ"], "CPR": ["Conditional Prepayment Rate", "tỷ lệ trả trước có điều kiện (năm)"], "CRO": ["Chief Risk Officer", "Giám đốc khối quản trị rủi ro"], "CSA": ["Credit Support Annex", "phụ lục hỗ trợ tín dụng (ký quỹ phái sinh OTC)"], "CTA": ["Commodity Trading Advisor", "quỹ giao dịch theo xu hướng"], "CTD": ["Cheapest-to-Deliver", "trái phiếu rẻ nhất để giao"], "DB": ["Defined Benefit (pension plan)", "quỹ hưu trí xác định quyền lợi"], "DC": ["Defined Contribution (pension plan)", "quỹ hưu trí xác định mức đóng"], "DEM": ["Deutsche Mark", "đồng Mác Đức"], "DV01": ["Dollar Value of 01 (basis point)", "thay đổi giá trị khi lãi suất đổi 1 điểm cơ bản"], "EAD": ["Exposure at Default", "dư nợ tại thời điểm vỡ nợ"], "EC": ["Economic Capital", "vốn kinh tế"], "EL": ["Expected Loss", "tổn thất dự kiến"], "ERM": ["Enterprise Risk Management", "quản trị rủi ro toàn doanh nghiệp"], "ES": ["Expected Shortfall", "tổn thất kỳ vọng vượt ngưỡng VaR"], "ESO": ["Employee Stock Option", "quyền chọn cổ phiếu cho nhân viên"], "ETF": ["Exchange-Traded Fund", "quỹ hoán đổi danh mục"], "EUR": ["Euro", "đồng euro"], "EVE": ["Economic Value of Equity", "giá trị kinh tế của vốn chủ sở hữu"], "EWMA": ["Exponentially Weighted Moving Average", "trung bình trượt trọng số mũ"], "FMP": ["Financial Markets and Products", "môn Thị trường và sản phẩm tài chính"], "FRA": ["Forward Rate Agreement", "hợp đồng kỳ hạn lãi suất"], "FRM": ["Financial Risk Manager", "chứng chỉ Quản trị rủi ro tài chính"], "FRTB": ["Fundamental Review of the Trading Book", "rà soát toàn diện sổ kinh doanh (Basel)"], "FTP": ["Funds Transfer Pricing", "định giá điều chuyển vốn nội bộ"], "FX": ["Foreign Exchange", "ngoại hối"], "GARCH": ["Generalized Autoregressive Conditional Heteroskedasticity", "mô hình phương sai có điều kiện tự hồi quy tổng quát"], "GARP": ["Global Association of Risk Professionals", "Hiệp hội các chuyên gia rủi ro toàn cầu (đơn vị tổ chức FRM)"], "GFC": ["Global Financial Crisis", "khủng hoảng tài chính toàn cầu 2007–2009"], "GSE": ["Government-Sponsored Enterprise", "doanh nghiệp được chính phủ bảo trợ"], "HTM": ["Held-to-Maturity", "sổ giữ đến ngày đáo hạn"], "HWM": ["High-Water Mark", "mốc đỉnh giá trị quỹ (tính phí thưởng)"], "HĐQT": ["Board of Directors", "Hội đồng quản trị"], "IFRS": ["International Financial Reporting Standards", "chuẩn mực báo cáo tài chính quốc tế"], "ILM": ["Internal Loss Multiplier", "hệ số nhân tổn thất nội bộ"], "IM": ["Initial Margin", "ký quỹ ban đầu"], "INR": ["Indian Rupee", "đồng rupee Ấn Độ"], "IO": ["Interest-Only strip", "chứng khoán chỉ nhận lãi (MBS)"], "IR": ["Information Ratio", "tỷ số thông tin"], "IRB": ["Internal Ratings-Based approach", "phương pháp xếp hạng nội bộ (Basel)"], "IRP": ["Interest Rate Parity", "ngang giá lãi suất"], "IRRBB": ["Interest Rate Risk in the Banking Book", "rủi ro lãi suất trên sổ ngân hàng"], "IRS": ["Interest Rate Swap", "hoán đổi lãi suất"], "KNN": ["K-Nearest Neighbors", "thuật toán K láng giềng gần nhất"], "KPI": ["Key Performance Indicator", "chỉ số hiệu quả chính"], "KR01": ["Key Rate 01", "thay đổi giá khi key rate đổi 1bp"], "KRI": ["Key Risk Indicator", "chỉ số rủi ro chính"], "LAK": ["Lao Kip", "đồng kíp Lào"], "LASSO": ["Least Absolute Shrinkage and Selection Operator", "hồi quy co hẹp và chọn biến LASSO"], "LCR": ["Liquidity Coverage Ratio", "tỷ lệ bao phủ thanh khoản"], "LDA": ["Loss Distribution Approach", "phương pháp phân phối tổn thất"], "LGD": ["Loss Given Default", "tỷ lệ tổn thất khi vỡ nợ"], "LIBOR": ["London Interbank Offered Rate", "lãi suất liên ngân hàng London (đã ngừng)"], "LLN": ["Law of Large Numbers", "luật số lớn"], "LO": ["Learning Objective", "mục tiêu học tập (của chương)"], "LTCM": ["Long-Term Capital Management", "quỹ đầu cơ sụp đổ năm 1998"], "MA": ["Moving Average model", "mô hình trung bình trượt"], "MAR": ["Minimum Acceptable Return", "lợi suất tối thiểu chấp nhận được"], "MBS": ["Mortgage-Backed Security", "chứng khoán bảo đảm bằng khoản vay thế chấp"], "MGRM": ["Metallgesellschaft Refining and Marketing", "công ty con tại Mỹ của tập đoàn Metallgesellschaft"], "MLE": ["Maximum Likelihood Estimation", "ước lượng hợp lý cực đại"], "MM": ["Modigliani–Miller theorem", "định lý Modigliani–Miller"], "MPT": ["Modern Portfolio Theory", "lý thuyết danh mục hiện đại"], "MTM": ["Mark-to-Market", "định giá theo thị trường"], "NAV": ["Net Asset Value", "giá trị tài sản ròng"], "NDF": ["Non-Deliverable Forward", "hợp đồng kỳ hạn không giao nhận"], "NHNN": ["State Bank of Vietnam (SBV)", "Ngân hàng Nhà nước Việt Nam"], "NII": ["Net Interest Income", "thu nhập lãi thuần"], "NIM": ["Net Interest Margin", "biên lãi ròng"], "OIS": ["Overnight Indexed Swap", "hoán đổi lãi suất chỉ số qua đêm"], "OLS": ["Ordinary Least Squares", "bình phương nhỏ nhất thông thường"], "OTC": ["Over-the-Counter", "giao dịch phi tập trung"], "PACF": ["Partial Autocorrelation Function", "hàm tự tương quan riêng phần"], "PCA": ["Principal Component Analysis", "phân tích thành phần chính"], "PD": ["Probability of Default", "xác suất vỡ nợ"], "PDE": ["Partial Differential Equation", "phương trình đạo hàm riêng"], "PMF": ["Probability Mass Function", "hàm khối xác suất"], "PO": ["Principal-Only strip", "chứng khoán chỉ nhận gốc (MBS)"], "PPP": ["Purchasing Power Parity", "ngang giá sức mua"], "PSA": ["Public Securities Association benchmark", "chuẩn tốc độ trả trước PSA"], "RAROC": ["Risk-Adjusted Return on Capital", "lợi nhuận trên vốn điều chỉnh theo rủi ro"], "RAS": ["Risk Appetite Statement", "tuyên bố khẩu vị rủi ro"], "RFR": ["Risk-Free Rate (overnight benchmark)", "lãi suất tham chiếu phi rủi ro qua đêm"], "ROC": ["Receiver Operating Characteristic", "đường cong ROC đánh giá mô hình phân loại"], "RR": ["Recovery Rate", "tỷ lệ thu hồi"], "RSS": ["Residual Sum of Squares", "tổng bình phương phần dư"], "SA": ["Standardized Approach", "phương pháp chuẩn hóa"], "SBV": ["State Bank of Vietnam", "Ngân hàng Nhà nước Việt Nam"], "SME": ["Small and Medium-sized Enterprise", "doanh nghiệp nhỏ và vừa"], "SML": ["Security Market Line", "đường thị trường chứng khoán"], "SMM": ["Single Monthly Mortality", "tỷ lệ trả trước theo tháng"], "SOFR": ["Secured Overnight Financing Rate", "lãi suất qua đêm có bảo đảm (USD)"], "SONIA": ["Sterling Overnight Index Average", "lãi suất qua đêm bình quân đồng bảng Anh"], "SPV": ["Special Purpose Vehicle", "pháp nhân mục đích đặc biệt"], "STRIPS": ["Separate Trading of Registered Interest and Principal of Securities", "trái phiếu tách lãi và gốc"], "SVB": ["Silicon Valley Bank", "ngân hàng Mỹ sụp đổ năm 2023"], "SVM": ["Support Vector Machine", "máy vector hỗ trợ"], "SWIFT": ["Society for Worldwide Interbank Financial Telecommunication", "Hiệp hội viễn thông tài chính liên ngân hàng toàn cầu"], "TB": ["Average", "trung bình"], "TE": ["Tracking Error", "sai số bám chỉ số"], "TPCP": ["Government bonds", "trái phiếu Chính phủ"], "TSS": ["Total Sum of Squares", "tổng bình phương toàn phần"], "UL": ["Unexpected Loss", "tổn thất ngoài dự kiến"], "USD": ["US Dollar", "đô la Mỹ"], "VaR": ["Value at Risk", "giá trị chịu rủi ro"], "VM": ["Variation Margin", "ký quỹ biến đổi (thanh toán lãi lỗ hằng ngày)"], "VND": ["Vietnamese Dong", "đồng Việt Nam"], "VRM": ["Valuation and Risk Models", "môn Định giá và mô hình rủi ro"], "YTM": ["Yield to Maturity", "lợi suất đến hạn"], "€STR": ["Euro Short-Term Rate", "lãi suất ngắn hạn đồng euro"]};
