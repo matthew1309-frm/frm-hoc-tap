@@ -289,22 +289,22 @@ abbr.gl{text-decoration:underline dotted;text-underline-offset:3px;text-decorati
   </details>
 
   <details class="subject"><summary>2. Quantitative Analysis · 20%</summary>
-  <p>Môn nhiều công thức nhất. 15 chương theo sách GARP 2025 Book 2. Luyện bấm máy BA II Plus hoặc HP 12C ngay từ tuần đầu.</p>
+  <p>Môn nhiều công thức nhất. 15 chương theo sách GARP 2025 Book 2, đã đối chiếu LO 2027 (03/12/2026). Luyện bấm máy BA II Plus hoặc HP 12C ngay từ tuần đầu.</p>
   <div class="tbl"><table><thead><tr><th>Bài</th><th>Ý chính phải nắm</th><th>Bẫy đề</th></tr></thead><tbody>
   <tr><td>Ch1 Fundamentals of Probability</td><td>Sample space, event, tiên đề xác suất; xác suất có điều kiện; độc lập vs độc lập có điều kiện; Bayes</td><td>Biến cố xung khắc (xác suất dương) không độc lập; nhầm P(A|B) với P(B|A)</td></tr>
   <tr><td>Ch2 Random Variables</td><td>PMF, PDF (hàm mật độ), CDF, kỳ vọng, phương sai, skewness, kurtosis, quantile, mode; biến đổi tuyến tính</td><td>Giá trị PDF có thể &gt; 1; excess kurtosis = kurtosis − 3</td></tr>
   <tr><td>Ch3 Common Univariate Distributions</td><td>Bernoulli, binomial, Poisson, uniform, normal, lognormal, χ², t, F, exponential, beta, mixture</td><td>Lognormal: log của X mới chuẩn; t có đuôi dày hơn normal</td></tr>
   <tr><td>Ch4 Multivariate Random Variables</td><td>Phân phối biên và có điều kiện, covariance, correlation, i.i.d., kỳ vọng/phương sai của tổng</td><td>Var(aX + bY) có 2ab·Cov; độc lập phải đúng ở mọi ô</td></tr>
   <tr><td>Ch5 Sample Moments</td><td>Ước lượng mean/variance, bias, BLUE, consistency, LLN, CLT, median, quantile, co-moment</td><td>Standard error giảm theo √n; σ̂² chia n chệch xuống, s² chia n − 1 không chệch</td></tr>
-  <tr><td>Ch6 Hypothesis Testing</td><td>H0/H1, size, power, sai lầm loại I/II, t-test, p-value, khoảng tin cậy, kiểm định nhiều giả thuyết (Bonferroni)</td><td>&quot;Fail to reject&quot; chứ không &quot;accept&quot;; power = 1 − P(loại II)</td></tr>
+  <tr><td>Ch6 Hypothesis Testing</td><td>H0/H1, size, power, sai lầm loại I/II, t-test, tính p-value từ test statistic (LO 2027), khoảng tin cậy, kiểm định nhiều giả thuyết (Bonferroni)</td><td>&quot;Fail to reject&quot; chứ không &quot;accept&quot;; power = 1 − P(loại II)</td></tr>
   <tr><td>Ch7 Linear Regression</td><td>OLS một biến, 5 giả định, ước lượng β, R², t-test hệ số, dummy</td><td>s² chia n − 2; cần giả định để suy luận, không để tính</td></tr>
   <tr><td>Ch8 Multiple Regression</td><td>OLS nhiều biến, adjusted R², F-test kiểm định đồng thời, hệ số riêng phần</td><td>R² không giảm khi thêm biến; adjusted R² có thể giảm, có thể âm</td></tr>
-  <tr><td>Ch9 Regression Diagnostics</td><td>Omitted variable bias, extraneous variable, đa cộng tuyến, heteroskedasticity (White test), outlier, Cook&#x27;s distance, bias-variance</td><td>Heteroskedasticity chỉ làm sai s.e., hệ số vẫn unbiased</td></tr>
-  <tr><td>Ch10 Stationary Time Series</td><td>Covariance stationarity, white noise, AR, MA, ARMA, ACF/PACF, Ljung-Box, AIC/BIC, dự báo, mùa vụ</td><td>Mean AR(1) = δ/(1 − φ); MA luôn dừng; BIC chọn mô hình không lớn hơn AIC</td></tr>
+  <tr><td>Ch9 Regression Diagnostics</td><td>Omitted variable bias, extraneous variable, đa cộng tuyến, heteroskedasticity (White test), outlier, tự tính Cook&#x27;s distance (LO 2027), bias-variance</td><td>Heteroskedasticity chỉ làm sai s.e., hệ số vẫn unbiased</td></tr>
+  <tr><td>Ch10 Stationary Time Series</td><td>Covariance stationarity, white noise, tính chuỗi AR/MA từ tham số, lag polynomial và characteristic equation (LO 2027), ARMA, ACF/PACF, tính Ljung-Box, AIC/BIC, dự báo, mùa vụ</td><td>Mean AR(1) = δ/(1 − φ); MA luôn dừng; BIC chọn mô hình không lớn hơn AIC</td></tr>
   <tr><td>Ch11 Non-Stationary Time Series</td><td>Time trend, mùa vụ bằng dummy, random walk, unit root, ADF, differencing, spurious regression, cointegration</td><td>ADF: H0 là unit root; random walk có variance tσ²</td></tr>
-  <tr><td>Ch12 Returns, Volatility, Correlation</td><td>Simple vs log return, annualize vol, Jarque-Bera, power law, Pearson vs Spearman vs Kendall τ</td><td>Vol nhân √t chỉ khi không tự tương quan; Pearson chỉ đo quan hệ tuyến tính</td></tr>
-  <tr><td>Ch13 Simulation and Bootstrapping</td><td>Monte Carlo, số mẫu và sai số, antithetic, control variate, bootstrap (iid, circular block), giới hạn</td><td>4 lần mẫu thì s.e. chỉ giảm một nửa; bootstrap không tạo sự kiện ngoài mẫu</td></tr>
-  <tr><td>Ch14 Machine-Learning Methods</td><td>Học có/không giám sát, PCA, K-means, overfit, train/validation/test, chuẩn hóa dữ liệu, reinforcement learning</td><td>Normalization về [0,1], standardization về mean 0 var 1</td></tr>
+  <tr><td>Ch12 Returns, Volatility, Correlation</td><td>Simple vs log return, annualize vol, Jarque-Bera, power law, tính Pearson, Spearman, Kendall τ (LO 2027)</td><td>Vol nhân √t chỉ khi không tự tương quan; Pearson chỉ đo quan hệ tuyến tính</td></tr>
+  <tr><td>Ch13 Simulation and Bootstrapping</td><td>Monte Carlo, số mẫu và sai số, minh hoạ antithetic và control variate (LO 2027), bootstrap (iid, circular block), giới hạn</td><td>4 lần mẫu thì s.e. chỉ giảm một nửa; bootstrap không tạo sự kiện ngoài mẫu</td></tr>
+  <tr><td>Ch14 Machine-Learning Methods</td><td>Học có/không giám sát, PCA, K-means với distance và inertia (LO 2027), overfit, train/validation/test, chuẩn hóa dữ liệu, reinforcement learning</td><td>Normalization về [0,1], standardization về mean 0 var 1</td></tr>
   <tr><td>Ch15 Machine Learning and Prediction</td><td>Logistic, ridge, LASSO, elastic net, decision tree, random forest, boosting, KNN, SVM, neural net, confusion matrix, ROC</td><td>Ridge không đưa hệ số về 0, LASSO thì có; logistic ước lượng bằng MLE</td></tr>
   </tbody></table></div>
   <div class="f">P(A|B) = P(B|A)P(A)/P(B) &nbsp;·&nbsp; β̂ = Cov(X,Y)/Var(X) &nbsp;·&nbsp; R² = 1 − RSS/TSS</div>
@@ -314,13 +314,13 @@ abbr.gl{text-decoration:underline dotted;text-underline-offset:3px;text-decorati
   </details>
 
   <details class="subject"><summary>3. Financial Markets and Products · 30%</summary>
-  <p>Môn lợi thế nhất của người làm kinh doanh vốn. 20 chương theo sách GARP 2025 Book 3. Mục tiêu: không mất câu nào ở forward, FX, swap, lãi suất; dồn thời gian cho option và MBS.</p>
+  <p>Môn lợi thế nhất của người làm kinh doanh vốn. 20 chương theo sách GARP 2025 Book 3, đã đối chiếu LO 2027. Mục tiêu: không mất câu nào ở forward, FX, swap, lãi suất; dồn thời gian cho option và MBS.</p>
   <div class="tbl"><table><thead><tr><th>Bài</th><th>Ý chính phải nắm</th><th>Bẫy đề</th></tr></thead><tbody>
   <tr><td>Ch1 Banks</td><td>Rủi ro của ngân hàng, vốn quy định, deposit insurance, investment banking, xung đột lợi ích, originate-to-distribute</td><td>Op risk không gồm strategic và reputational risk</td></tr>
   <tr><td>Ch2 Insurance &amp; Pension</td><td>Life/P&amp;C insurance, mortality table, combined ratio, moral hazard, adverse selection, DB vs DC pension</td><td>Longevity risk hại annuity/DB; mortality risk hại life insurance</td></tr>
   <tr><td>Ch3 Fund Management</td><td>Mutual fund (open/closed), ETF, NAV, hedge fund, phí 2/20, hurdle, high-water mark, clawback, chiến lược hedge fund</td><td>Open-end không đặt limit/stop, không short được; late trading là bất hợp pháp</td></tr>
   <tr><td>Ch4 Introduction to Derivatives</td><td>Forward, futures, option, swap; hedger/speculator/arbitrageur; payoff tuyến tính vs phi tuyến</td><td>Ký forward không tốn tiền nhưng vẫn có rủi ro</td></tr>
-  <tr><td>Ch5 Exchanges and OTC Markets</td><td>Sàn vs OTC, netting, margin, collateral, SPV, rủi ro đối tác OTC</td><td>CCP trả lãi trên initial margin, không trên variation margin</td></tr>
+  <tr><td>Ch5 Exchanges and OTC Markets</td><td>Sàn vs OTC, netting, tính initial và variation margin, collateral, SPV, rủi ro đối tác OTC</td><td>CCP trả lãi trên initial margin, không trên variation margin</td></tr>
   <tr><td>Ch6 Central Clearing</td><td>CCP, initial/variation margin, default fund, waterfall, lợi ích và rủi ro của CCP</td><td>IM CCP 5 ngày 99%; bilateral uncleared 10 ngày 99%</td></tr>
   <tr><td>Ch7 Futures Markets</td><td>Hợp đồng, giao hàng, mark-to-market, open interest, lệnh, hội tụ basis, forward vs futures</td><td>Lựa chọn giao hàng thuộc bên short</td></tr>
   <tr><td>Ch8 Using Futures for Hedging</td><td>Long/short hedge, basis risk, cross hedge, h* tối ưu, tailing, hedge beta, stack and roll</td><td>Hedge khóa F₀ + basis, không khóa S₀; basis tăng có lợi cho short hedger</td></tr>
@@ -331,7 +331,7 @@ abbr.gl{text-decoration:underline dotted;text-underline-offset:3px;text-decorati
   <tr><td>Ch13 Properties of Options</td><td>Cận trên/dưới, put-call parity, exercise sớm, ảnh hưởng 6 nhân tố</td><td>American call không cổ tức = European; American put có thể exercise sớm</td></tr>
   <tr><td>Ch14 Trading Strategies</td><td>Covered call, protective put, bull/bear/box/butterfly/calendar spread, straddle, strangle, collar</td><td>Bull spread bằng put là credit spread; straddle có 2 điểm hòa vốn</td></tr>
   <tr><td>Ch15 Exotic Options</td><td>Gap, forward start, compound, chooser, barrier, binary, lookback, Asian, basket; zero-cost bằng trả phí sau</td><td>Gap: một strike để kích hoạt, một strike tính payoff</td></tr>
-  <tr><td>Ch16 Properties of Interest Rates</td><td>Compounding, spot/forward/par, bootstrapping, chuyển LIBOR sang RFR (SOFR, SONIA, €STR), lý thuyết cấu trúc kỳ hạn</td><td>SOFR có bảo đảm, SONIA không; RFR là backward-looking</td></tr>
+  <tr><td>Ch16 Properties of Interest Rates</td><td>Compounding, spot/forward/par, bootstrapping, SOFR, SONIA, €STR (LO 2027 bỏ LIBOR, chỉ còn là bối cảnh), lý thuyết cấu trúc kỳ hạn</td><td>SOFR có bảo đảm, SONIA không; RFR là backward-looking</td></tr>
   <tr><td>Ch17 Corporate Bonds</td><td>Indenture, covenant, call/put, sinking fund, convertible, rating, recovery, high yield</td><td>Investment grade từ BBB−/Baa3 trở lên</td></tr>
   <tr><td>Ch18 Mortgages and MBS</td><td>Thanh toán mortgage, prepayment, CPR/SMM, PSA, pass-through, CMO, IO/PO, dollar roll, negative convexity</td><td>SMM = 1 − (1 − CPR)^(1/12); agency không bảo vệ prepayment</td></tr>
   <tr><td>Ch19 Interest Rate Futures</td><td>Day count, T-bill, Treasury bond futures, conversion factor, CTD, SOFR futures, convexity adjustment, duration hedge</td><td>CTD: giá yết − futures × CF nhỏ nhất; T-bill bid &gt; ask</td></tr>
@@ -344,11 +344,11 @@ abbr.gl{text-decoration:underline dotted;text-underline-offset:3px;text-decorati
   </details>
 
   <details class="subject"><summary>4. Valuation and Risk Models · 30%</summary>
-  <p>Môn quyết định đậu hay trượt: nặng tính toán, nối thẳng với VaR, DV01 và Greeks. 16 chương theo sách GARP 2025 Book 4.</p>
+  <p>Môn quyết định đậu hay trượt: nặng tính toán, nối thẳng với VaR, DV01 và Greeks. 16 chương theo sách GARP 2025 Book 4, đã đối chiếu LO 2027.</p>
   <div class="tbl"><table><thead><tr><th>Bài</th><th>Ý chính phải nắm</th><th>Bẫy đề</th></tr></thead><tbody>
   <tr><td>Ch1 Measures of Financial Risk</td><td>Mean-variance, VaR, ES, coherent risk measure, spectral, rủi ro phi chuẩn</td><td>VaR không subadditive, ES thì có; nhớ đổi dấu μ</td></tr>
   <tr><td>Ch2 Calculating and Applying VaR</td><td>Linear vs non-linear, historical simulation, delta-normal, delta-gamma, full revaluation, Monte Carlo, ES từ mô phỏng</td><td>Lãi suất dùng thay đổi tuyệt đối; 500 kịch bản 99% thì VaR là lỗ thứ 5</td></tr>
-  <tr><td>Ch3 Measuring and Monitoring Volatility</td><td>Fat tail, regime switching, EWMA, GARCH(1,1), mean reversion, dự báo vol, correlation</td><td>EWMA: 1 − λ cho r² mới; V_L = ω/(1 − α − β)</td></tr>
+  <tr><td>Ch3 Measuring and Monitoring Volatility</td><td>Fat tail, regime switching, EWMA, GARCH(1,1), mean reversion, dự báo vol, tính cập nhật correlation (LO 2027)</td><td>EWMA: 1 − λ cho r² mới; V_L = ω/(1 − α − β)</td></tr>
   <tr><td>Ch4 External and Internal Credit Ratings</td><td>Thang rating, outlook, transition matrix, hazard rate, through-the-cycle vs point-in-time, internal rating</td><td>Conditional PD chia cho xác suất sống sót; h̄ = −ln(1 − PD)/t</td></tr>
   <tr><td>Ch5 Country Risk</td><td>Nguồn rủi ro quốc gia, chỉ số chính trị/kinh tế, sovereign default, CDS và spread quốc gia, local vs foreign currency rating</td><td>Local currency rating thường cao hơn foreign currency rating</td></tr>
   <tr><td>Ch6 Measuring Credit Risk</td><td>EL = PD × LGD × EAD, UL, credit VaR, Vasicek, Basel IRB, Gaussian copula, Creditmetrics, Euler allocation</td><td>Vốn = percentile − EL; IRB 99,9%</td></tr>
